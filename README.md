@@ -9,143 +9,124 @@ A full-stack task management application built with Next.js 16, Express, and Mon
 - **Light/Dark Theme**: Toggle between light and dark modes
 - **Role-based Access**: Admin and normal user roles
 - **Pagination**: Browse tasks with pagination support
-- **Responsive Design**: Mobile-friendly interface
-- **Modern UI**: Built with shadcn/ui components
+- **Responsive Design**: Mobile-friendly UI
+- **Modern UI**: Built with shadcn/ui
 
 ## Project Structure
 
-\`\`\`
+```
 .
-├── app/ # Next.js app directory
-│ ├── auth/ # Authentication pages
-│ │ ├── signin/
-│ │ └── signup/
-│ ├── dashboard/ # Dashboard pages
-│ │ ├── [id]/ # Edit task page
-│ │ └── new-task/ # Create task page
-│ └── globals.css # Global styles
-├── components/ # React components
-│ ├── ui/ # shadcn/ui components
-│ ├── navbar.tsx # Navigation bar
-│ ├── task-list.tsx # Task list component
-│ ├── task-form.tsx # Task form component
-│ └── theme-provider.tsx # Theme provider
-├── lib/ # Utility functions
-│ └── api.ts # API client
-└── public/ # Static files
+├── app/
+│   ├── auth/
+│   │   ├── signin/
+│   │   └── signup/
+│   ├── dashboard/
+│   │   ├── [id]/
+│   │   └── new-task/
+│   └── globals.css
+├── components/
+│   ├── ui/
+│   ├── navbar.tsx
+│   ├── task-list.tsx
+│   ├── task-form.tsx
+│   └── theme-provider.tsx
+├── lib/
+│   └── api.ts
+└── public/
 
 backend/
-├── models/ # MongoDB schemas
-│ ├── User.js
-│ └── Task.js
-├── routes/ # API routes
-│ ├── auth.js # Authentication routes
-│ └── tasks.js # Task routes
-├── middleware/ # Express middleware
-│ └── auth.js # Authentication middleware
-├── server.js # Express server
+├── models/
+│   ├── User.js
+│   └── Task.js
+├── routes/
+│   ├── auth.js
+│   └── tasks.js
+├── middleware/
+│   └── auth.js
+├── server.js
 ├── package.json
 └── .env.example
-\`\`\`
+```
+
+---
 
 ## Getting Started
 
-### Prerequisites
-
-- Node.js 18+
-- MongoDB Atlas account or local MongoDB
-- npm or yarn
-
 ### Backend Setup
 
-1. Navigate to the backend directory:
-   \`\`\`bash
-   cd backend
-   \`\`\`
+```bash
+cd backend
+npm install
+```
 
-2. Install dependencies:
-   \`\`\`bash
-   npm install
-   \`\`\`
+Create `.env`:
 
-3. Create `.env` file from `.env.example` and configure:
-   \`\`\`
-   MONGODB_URI=your_mongodb_connection_string
-   JWT_SECRET=your_secret_key
-   PORT=5000
-   FRONTEND_URL=http://localhost:3000
-   \`\`\`
+```
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_secret_key
+PORT=5000
+FRONTEND_URL=http://localhost:3000
+```
 
-4. Start the backend:
-   \`\`\`bash
-   npm run dev
-   \`\`\`
+Start server:
+
+```bash
+npm run dev
+```
 
 ### Frontend Setup
 
-1. Navigate to the frontend directory:
-   \`\`\`bash
-   cd frontend
-   \`\`\`
+```bash
+cd frontend
+npm install
+```
 
-2. Install dependencies:
-   \`\`\`bash
-   npm install
-   \`\`\`
+Create `.env.local`:
 
-3. Create `.env.local` file:
-   \`\`\`
-   NEXT_PUBLIC_API_URL=http://localhost:5000
-   \`\`\`
+```
+NEXT_PUBLIC_API_URL=http://localhost:5000
+```
 
-4. Start the frontend:
-   \`\`\`bash
-   npm run dev
-   \`\`\`
+Start frontend:
 
-Visit `http://localhost:3000` in your browser.
+```bash
+npm run dev
+```
+
+---
 
 ## API Endpoints
 
-### Authentication
+### Auth
 
-- `POST /api/auth/signup` - Create a new account
-- `POST /api/auth/signin` - Sign in to existing account
+- `POST /api/auth/signup`
+- `POST /api/auth/signin`
 
 ### Tasks
 
-- `GET /api/tasks` - Get user's tasks with pagination
-- `GET /api/tasks/:id` - Get a specific task
-- `POST /api/tasks` - Create a new task
-- `PUT /api/tasks/:id` - Update a task
-- `DELETE /api/tasks/:id` - Delete a task (admin or task owner)
+- `GET /api/tasks`
+- `GET /api/tasks/:id`
+- `POST /api/tasks`
+- `PUT /api/tasks/:id`
+- `DELETE /api/tasks/:id`
 
-## User Roles
-
-- **User**: Can create, read, update, and delete their own tasks
-- **Admin**: Can delete any task and access all tasks
+---
 
 ## Deployment
 
-### Frontend (Vercel)
+### Frontend → Vercel
 
-1. Push your code to GitHub
-2. Connect your repository to Vercel
-3. Set environment variables in Vercel dashboard
-4. Deploy
+### Backend → Railway / Render
 
-### Backend (Railway/Render)
-
-1. Push backend code to GitHub
-2. Connect to Railway or Render
-3. Set environment variables
-4. Deploy
+---
 
 ## Theme Switching
 
-The application supports light and dark modes. The theme preference is saved to localStorage and respects system preferences on first visit.
+Supports light/dark mode and saves preference to localStorage.
 
-## Technologies Used
+---
+
+## Stack
 
 ### Frontend
 
@@ -153,11 +134,10 @@ The application supports light and dark modes. The theme preference is saved to 
 - React 19
 - Tailwind CSS 4
 - shadcn/ui
-- Lucide React Icons
 
 ### Backend
 
 - Express.js
-- MongoDB with Mongoose
-- JWT for authentication
-- bcryptjs for password hashing
+- MongoDB (Mongoose)
+- JWT
+- bcryptjs
